@@ -1,0 +1,265 @@
+{
+  "description": "Rozdzielnica 32 A 3F z rozdzielnicą podrzędną 16 A na L1, grupą 3-fazową i gniazdem blisko limitu; pozycja bez mocy i prądu = brak danych",
+  "input": {
+    "format": "greencrew-calc-input/1",
+    "groups": [
+      {
+        "id": "g-light",
+        "name": "Światło",
+        "powerProfile": "threePhaseSymmetric",
+        "items": [
+          {
+            "id": "i-wash",
+            "name": "Wash",
+            "quantity": 3,
+            "powerW": 1150,
+            "weightKg": 12.5
+          }
+        ]
+      },
+      {
+        "id": "g-audio",
+        "name": "Audio",
+        "items": [
+          {
+            "id": "i-amp",
+            "name": "Wzmacniacz",
+            "quantity": 2,
+            "currentA": 4,
+            "weightKg": 9
+          }
+        ]
+      },
+      {
+        "id": "g-video",
+        "name": "Wideo",
+        "items": [
+          {
+            "id": "i-proj",
+            "name": "Projektor",
+            "powerW": 920
+          },
+          {
+            "id": "i-mon",
+            "name": "Monitor bez danych"
+          }
+        ]
+      },
+      {
+        "id": "g-foh",
+        "name": "FOH",
+        "items": [
+          {
+            "id": "i-foh",
+            "name": "FOH",
+            "currentA": 15
+          }
+        ]
+      }
+    ],
+    "distros": [
+      {
+        "id": "R1",
+        "name": "Rozdzielnica główna",
+        "inputConnectorTypeId": "cee_32a_5p",
+        "outlets": [
+          {
+            "id": "o-l1",
+            "name": "L1",
+            "connectorTypeId": "schuko_16a",
+            "phase": "l1",
+            "maxCurrentA": 16
+          },
+          {
+            "id": "o-l2",
+            "name": "L2",
+            "connectorTypeId": "schuko_16a",
+            "phase": "l2",
+            "maxCurrentA": 16
+          },
+          {
+            "id": "o-l3",
+            "name": "L3",
+            "connectorTypeId": "schuko_16a",
+            "phase": "l3",
+            "maxCurrentA": 16
+          },
+          {
+            "id": "o-3f",
+            "name": "32 A 3F",
+            "connectorTypeId": "cee_32a_5p",
+            "phase": "all",
+            "maxCurrentA": 32
+          }
+        ]
+      },
+      {
+        "id": "R2",
+        "name": "Rozdzielnica sceny",
+        "inputConnectorTypeId": "cee_16a_5p",
+        "outlets": [
+          {
+            "id": "c-l1",
+            "name": "L1",
+            "phase": "l1",
+            "maxCurrentA": 16
+          },
+          {
+            "id": "c-l2",
+            "name": "L2",
+            "phase": "l2",
+            "maxCurrentA": 16
+          }
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "k1",
+        "sourceOutletId": "o-l1",
+        "targetDistroId": "R2"
+      },
+      {
+        "id": "k2",
+        "sourceOutletId": "o-l2",
+        "targetGroupId": "g-foh"
+      },
+      {
+        "id": "k3",
+        "sourceOutletId": "o-3f",
+        "targetGroupId": "g-light"
+      },
+      {
+        "id": "k4",
+        "sourceOutletId": "c-l1",
+        "targetGroupId": "g-audio"
+      },
+      {
+        "id": "k5",
+        "sourceOutletId": "c-l2",
+        "targetGroupId": "g-video"
+      }
+    ]
+  },
+  "expected": {
+    "format": "greencrew-calc-result/1",
+    "engineVersion": "0.1.0",
+    "voltageV": 230.0,
+    "totals": {
+      "powerW": 4370.0,
+      "currentA": 42.0,
+      "weightKg": 55.5
+    },
+    "groups": {
+      "g-light": {
+        "powerW": 3450.0,
+        "currentA": 15.0,
+        "weightKg": 37.5
+      },
+      "g-audio": {
+        "powerW": 0.0,
+        "currentA": 8.0,
+        "weightKg": 18.0
+      },
+      "g-video": {
+        "powerW": 920.0,
+        "currentA": 4.0,
+        "weightKg": 0.0,
+        "unknownCurrentItemIds": [
+          "i-mon"
+        ]
+      },
+      "g-foh": {
+        "powerW": 0.0,
+        "currentA": 15.0,
+        "weightKg": 0.0
+      }
+    },
+    "outlets": {
+      "c-l1": {
+        "l1A": 8.0,
+        "l2A": 0.0,
+        "l3A": 0.0,
+        "maxCurrentA": 16.0,
+        "state": "ok"
+      },
+      "c-l2": {
+        "l1A": 0.0,
+        "l2A": 4.0,
+        "l3A": 0.0,
+        "maxCurrentA": 16.0,
+        "state": "ok"
+      },
+      "o-l1": {
+        "l1A": 12.0,
+        "l2A": 0.0,
+        "l3A": 0.0,
+        "maxCurrentA": 16.0,
+        "state": "ok"
+      },
+      "o-l2": {
+        "l1A": 0.0,
+        "l2A": 15.0,
+        "l3A": 0.0,
+        "maxCurrentA": 16.0,
+        "state": "near-limit"
+      },
+      "o-l3": {
+        "l1A": 0.0,
+        "l2A": 0.0,
+        "l3A": 0.0,
+        "maxCurrentA": 16.0,
+        "state": "ok"
+      },
+      "o-3f": {
+        "l1A": 5.0,
+        "l2A": 5.0,
+        "l3A": 5.0,
+        "maxCurrentA": 32.0,
+        "state": "ok"
+      }
+    },
+    "distros": {
+      "R1": {
+        "l1A": 17.0,
+        "l2A": 20.0,
+        "l3A": 5.0,
+        "inputMaxCurrentA": 32.0,
+        "state": "ok",
+        "phaseStates": {
+          "l1": "ok",
+          "l2": "ok",
+          "l3": "ok"
+        }
+      },
+      "R2": {
+        "l1A": 8.0,
+        "l2A": 4.0,
+        "l3A": 0.0,
+        "inputMaxCurrentA": 16.0,
+        "state": "ok",
+        "phaseStates": {
+          "l1": "ok",
+          "l2": "ok",
+          "l3": "ok"
+        }
+      }
+    },
+    "unknown": {
+      "currentItemIds": [
+        "i-mon"
+      ],
+      "powerItemIds": [
+        "i-amp",
+        "i-mon",
+        "i-foh"
+      ],
+      "weightItemIds": [
+        "i-proj",
+        "i-mon",
+        "i-foh"
+      ]
+    },
+    "disclaimer": "Wyniki pomocnicze. Nie zastępują pomiarów, protokołu ani odbioru instalacji przez uprawnioną osobę."
+  }
+}

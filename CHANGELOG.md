@@ -6,6 +6,10 @@ Format jest oparty o Keep a Changelog, a wersjonowanie docelowo powinno używać
 
 ## [Unreleased]
 
+### Zmieniono
+
+- Obliczenia obciążeń faz, gniazd i rozdzielnic oraz sum grup przeniesione do wspólnego pakietu `packages/greencrew_calc` (ADR-040), z którego korzysta też StageWire. Wyniki w aplikacji bez zmian. Pakiet ma kontrakt JSON `greencrew-calc-input/1` → `greencrew-calc-result/1`, wspólne wektory testowe i budowę do JavaScript.
+
 ## v0.6.0+1 - 2026-09-16
 
 ### Dodano

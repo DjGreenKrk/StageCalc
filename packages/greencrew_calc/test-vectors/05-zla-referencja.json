@@ -1,0 +1,30 @@
+{
+  "description": "Połączenie do nieistniejącej grupy jest błędem danych",
+  "input": {
+    "format": "greencrew-calc-input/1",
+    "distros": [
+      {
+        "id": "D",
+        "outlets": [
+          {
+            "id": "a",
+            "phase": "l1",
+            "maxCurrentA": 16
+          }
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "1",
+        "sourceOutletId": "a",
+        "targetGroupId": "brak"
+      }
+    ]
+  },
+  "expected": {
+    "format": "greencrew-calc-result/1",
+    "engineVersion": "0.1.0",
+    "error": "connections[0].targetGroupId: brak grupy brak"
+  }
+}

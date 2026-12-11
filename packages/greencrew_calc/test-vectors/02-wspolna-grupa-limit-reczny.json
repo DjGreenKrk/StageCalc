@@ -1,0 +1,142 @@
+{
+  "description": "Grupa z dwóch gniazd (prąd dzielony), wybór faz na gnieździe 3F, ręczny limit wejścia wygrywa i daje przekroczenie",
+  "input": {
+    "format": "greencrew-calc-input/1",
+    "groups": [
+      {
+        "id": "g",
+        "items": [
+          {
+            "id": "i",
+            "currentA": 20
+          }
+        ]
+      },
+      {
+        "id": "h",
+        "items": [
+          {
+            "id": "j",
+            "currentA": 12
+          }
+        ]
+      }
+    ],
+    "distros": [
+      {
+        "id": "D",
+        "inputConnectorTypeId": "cee_63a_5p",
+        "manualInputMaxCurrentA": 15,
+        "outlets": [
+          {
+            "id": "a",
+            "phase": "l1",
+            "maxCurrentA": 16
+          },
+          {
+            "id": "b",
+            "phase": "l2",
+            "maxCurrentA": 16
+          },
+          {
+            "id": "c",
+            "phase": "all",
+            "maxCurrentA": 32
+          }
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "1",
+        "sourceOutletId": "a",
+        "targetGroupId": "g"
+      },
+      {
+        "id": "2",
+        "sourceOutletId": "b",
+        "targetGroupId": "g"
+      },
+      {
+        "id": "3",
+        "sourceOutletId": "c",
+        "targetGroupId": "h",
+        "selectedPhases": [
+          "l2",
+          "l3"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "format": "greencrew-calc-result/1",
+    "engineVersion": "0.1.0",
+    "voltageV": 230.0,
+    "totals": {
+      "powerW": 0.0,
+      "currentA": 32.0,
+      "weightKg": 0.0
+    },
+    "groups": {
+      "g": {
+        "powerW": 0.0,
+        "currentA": 20.0,
+        "weightKg": 0.0
+      },
+      "h": {
+        "powerW": 0.0,
+        "currentA": 12.0,
+        "weightKg": 0.0
+      }
+    },
+    "outlets": {
+      "a": {
+        "l1A": 10.0,
+        "l2A": 0.0,
+        "l3A": 0.0,
+        "maxCurrentA": 16.0,
+        "state": "ok"
+      },
+      "b": {
+        "l1A": 0.0,
+        "l2A": 10.0,
+        "l3A": 0.0,
+        "maxCurrentA": 16.0,
+        "state": "ok"
+      },
+      "c": {
+        "l1A": 0.0,
+        "l2A": 6.0,
+        "l3A": 6.0,
+        "maxCurrentA": 32.0,
+        "state": "ok"
+      }
+    },
+    "distros": {
+      "D": {
+        "l1A": 10.0,
+        "l2A": 16.0,
+        "l3A": 6.0,
+        "inputMaxCurrentA": 15.0,
+        "state": "overloaded",
+        "phaseStates": {
+          "l1": "ok",
+          "l2": "overloaded",
+          "l3": "ok"
+        }
+      }
+    },
+    "unknown": {
+      "currentItemIds": [],
+      "powerItemIds": [
+        "i",
+        "j"
+      ],
+      "weightItemIds": [
+        "i",
+        "j"
+      ]
+    },
+    "disclaimer": "Wyniki pomocnicze. Nie zastępują pomiarów, protokołu ani odbioru instalacji przez uprawnioną osobę."
+  }
+}
