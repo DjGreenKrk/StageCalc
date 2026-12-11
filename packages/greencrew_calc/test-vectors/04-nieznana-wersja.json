@@ -1,0 +1,12 @@
+{
+  "description": "Nieznana wersja główna kontraktu jest odrzucana",
+  "input": {
+    "format": "greencrew-calc-input/2",
+    "groups": []
+  },
+  "expected": {
+    "format": "greencrew-calc-result/1",
+    "engineVersion": "0.1.0",
+    "error": "format: nieobsługiwana wersja główna greencrew-calc-input/2 (obsługiwana: greencrew-calc-input/1)"
+  }
+}

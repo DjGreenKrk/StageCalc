@@ -390,6 +390,30 @@ Uzasadnienie:
 - Obecnie PDF jest częścią dużego komponentu kalkulatora.
 - W Flutterze raport powinien używać tych samych serwisów domenowych co UI.
 
+## ADR-040: Wspólny silnik obliczeń zasilania `greencrew_calc` (StageCalc i StageWire)
+
+Status: accepted (właściciel, 2026-12-11; StageWire ADR-070)
+
+Kontekst:
+
+- StageWire (TypeScript) potrzebuje obciążeń faz, gniazd i rozdzielnic, a StageCalc już je liczy. Dwa niezależne kalkulatory dawałyby różne wyniki dla tego samego sprzętu.
+- Właściciel wybrał wspólny silnik w Dart, żyjący w repozytorium StageCalc jako osobny pakiet.
+
+Decyzja:
+
+- `packages/greencrew_calc` to czysty pakiet Dart (bez Fluttera, Drift i PocketBase) z modelem mocy (`PowerPhase`, `PowerPhaseLoad`, `ConnectorTypes`) i obliczeniami wydzielonymi 1:1 z `ProjectTotalsService` i `PowerCalculationService`.
+- Aplikacja liczy przez pakiet: `PowerCalculationService` i `ProjectTotalsService` tłumaczą model projektu na dane silnika (`calcInputOf`, `calcGroupOf`) i zachowują dotychczasowe API, a `power_models.dart` eksportuje typy z pakietu. Wyniki się nie zmieniają (dotychczasowe testy przechodzą bez zmian).
+- Kontrakt JSON `greencrew-calc-input/1` → `greencrew-calc-result/1` (`packages/greencrew_calc/CALC-CONTRACT.md`) jest jedynym sposobem użycia silnika z innej aplikacji. Nieznana wersja główna jest odrzucana.
+- StageWire używa tego samego kodu skompilowanego `dart compile js` (`dart run tool/build_js.dart`), przypiętego z wersją i SHA-256.
+- Wspólne wektory testowe `packages/greencrew_calc/test-vectors/` uruchamiają testy pakietu i testy StageWire na wersji JavaScript.
+- Pozycja bez prądu i bez mocy jest w wyniku kontraktu zgłaszana jako „brak danych” (w StageCalc pola migawek mają zawsze wartości, więc nic się nie zmienia).
+- Każdy wynik kontraktu niesie stały dopisek: „Wyniki pomocnicze. Nie zastępują pomiarów, protokołu ani odbioru instalacji przez uprawnioną osobę.”
+
+Konsekwencje:
+
+- Zmiana obliczeń to zmiana w pakiecie, z przeliczeniem wektorów (`dart run tool/update_vectors.dart`) i opisem różnic; StageWire przyjmuje nowy silnik osobnym PR-em.
+- Udźwig kratownic dołączy do silnika później tą samą drogą.
+
 ## ADR-039: Widok szczegółowy urządzenia katalogowego z wykresem nośności
 
 Status: accepted

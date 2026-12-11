@@ -1,4 +1,7 @@
+import 'package:greencrew_calc/greencrew_calc.dart' as calc;
+
 import '../entities/project_models.dart';
+import 'power_calculation_service.dart' show calcGroupOf;
 
 class ProjectTotalsService {
   const ProjectTotalsService();
@@ -22,21 +25,13 @@ class ProjectTotalsService {
     );
   }
 
+  /// Sumy grupy liczy wspólny silnik `greencrew_calc` (ADR-040).
   ProjectTotals calculateGroup(ProjectGroup group) {
-    var powerW = 0.0;
-    var currentA = 0.0;
-    var weightKg = 0.0;
-
-    for (final item in group.items) {
-      powerW += item.powerWSnapshot * item.quantity;
-      currentA += item.currentASnapshot * item.quantity;
-      weightKg += item.weightKgSnapshot * item.quantity;
-    }
-
+    final totals = const calc.PowerEngine().groupTotals(calcGroupOf(group));
     return ProjectTotals(
-      powerW: powerW,
-      currentA: currentA,
-      weightKg: weightKg,
+      powerW: totals.powerW,
+      currentA: totals.currentA,
+      weightKg: totals.weightKg,
     );
   }
 }
